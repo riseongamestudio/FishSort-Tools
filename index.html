@@ -17,13 +17,13 @@
   <canvas id="unity-canvas" tabindex="-1"></canvas>
   <div id="loading"><div id="what">Đang tải Fish Sort Level Editor...</div><div id="bar"><div id="fill"></div></div><a href="guide.html" target="_blank">Hướng dẫn sử dụng</a></div>
   <script>
-    // Google sign-in for writing the level sheet (Google Cloud project fish-sort-riseon). The token and the account are kept in
+    // Google sign-in for writing the level sheet (Google Cloud project fishsort-tools). The token and the account are kept in
     // this browser's storage, so a reload or a new tab stays signed in until the token lapses (an hour); then the account is
     // asked again without its picker, and Google's window closes by itself.
     window.levelSheet = (function () {
-      var clientId = '184807044241-h9dad1q4mb79fspu6gim805lktphab3k.apps.googleusercontent.com';
+      var clientId = '258743446962-fkkksl3m4899v8ee0n9smvp6ham05349.apps.googleusercontent.com';
       var scope = 'https://www.googleapis.com/auth/spreadsheets https://www.googleapis.com/auth/userinfo.email';
-      var storageKey = 'fishsort.levelSheet.google.' + clientId;
+      var storageKey = 'fishsort.levelSheet.google';
       var token = '', expires = 0, account = '', client = null, waiting = null;
       try {
         var saved = JSON.parse(localStorage.getItem(storageKey) || 'null');
@@ -92,13 +92,13 @@
       if (cover) cover.remove();
     };
   </script>
-  <script src="editor-cloud-112b10b3c7/Build/LevelEditorWeb.loader.js"></script>
+  <script src="editor-auth-902a10d/Build/LevelEditorWeb.loader.js"></script>
   <script>
     createUnityInstance(document.querySelector('#unity-canvas'), {
-      dataUrl: 'editor-cloud-112b10b3c7/Build/LevelEditorWeb.data.unityweb',
-      frameworkUrl: 'editor-cloud-112b10b3c7/Build/LevelEditorWeb.framework.js.unityweb',
-      codeUrl: 'editor-cloud-112b10b3c7/Build/LevelEditorWeb.wasm.unityweb',
-      streamingAssetsUrl: 'editor-cloud-112b10b3c7/StreamingAssets',
+      dataUrl: 'editor-auth-902a10d/Build/LevelEditorWeb.data.unityweb',
+      frameworkUrl: 'editor-auth-902a10d/Build/LevelEditorWeb.framework.js.unityweb',
+      codeUrl: 'editor-auth-902a10d/Build/LevelEditorWeb.wasm.unityweb',
+      streamingAssetsUrl: 'editor-auth-902a10d/StreamingAssets',
       companyName: "RiseOn",
       productName: "FishSort Level Editor",
       productVersion: "1.0",
@@ -115,3 +115,4 @@
   </script>
 </body>
 </html>
+
