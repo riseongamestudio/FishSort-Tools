@@ -17,13 +17,13 @@
   <canvas id="unity-canvas" tabindex="-1"></canvas>
   <div id="loading"><div id="what">Đang tải Fish Sort Level Editor...</div><div id="bar"><div id="fill"></div></div><a href="guide.html" target="_blank">Hướng dẫn sử dụng</a></div>
   <script>
-    // Google sign-in for writing the level sheet (Google Cloud project fishsort-tools). The token and the account are kept in
+    // Google sign-in for writing the level sheet (Google Cloud project fish-sort-riseon). The token and the account are kept in
     // this browser's storage, so a reload or a new tab stays signed in until the token lapses (an hour); then the account is
     // asked again without its picker, and Google's window closes by itself.
     window.levelSheet = (function () {
-      var clientId = '258743446962-fkkksl3m4899v8ee0n9smvp6ham05349.apps.googleusercontent.com';
+      var clientId = '184807044241-h9dad1q4mb79fspu6gim805lktphab3k.apps.googleusercontent.com';
       var scope = 'https://www.googleapis.com/auth/spreadsheets https://www.googleapis.com/auth/userinfo.email';
-      var storageKey = 'fishsort.levelSheet.google';
+      var storageKey = 'fishsort.levelSheet.google.' + clientId;
       var token = '', expires = 0, account = '', client = null, waiting = null;
       try {
         var saved = JSON.parse(localStorage.getItem(storageKey) || 'null');
@@ -65,14 +65,17 @@
       }
 
       return {
-        token: function () { return ''; },
+        token: function () { return Date.now() < expires ? token : ''; },
         // The account last signed in, even once its token has lapsed.
         account: function () { return account; },
-        signIn: function () {
+        signIn: function (chooseAccount) {
           return new Promise(function (resolve, reject) {
             if (waiting) finish('đã hỏi đăng nhập lại');
             waiting = { resolve: resolve, reject: reject };
-            try { ensureClient().requestAccessToken(account ? { prompt: '', login_hint: account } : { prompt: 'select_account' }); }
+            try {
+              var options = chooseAccount || !account ? { prompt: 'select_account' } : { prompt: '', login_hint: account };
+              ensureClient().requestAccessToken(options);
+            }
             catch (e) { finish(e.message); }
           });
         },
